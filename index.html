@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学級編成アプリ　操作マニュアル</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family:'Noto Sans JP',sans-serif; margin:0; padding:0 0 48px; background:#f4f6f8; color:#333; line-height:1.6; }
+  .page-header { position:sticky; top:0; background:#fff; border-bottom:3px solid #2196F3; padding:12px 24px; box-shadow:0 2px 6px rgba(0,0,0,0.10); z-index:100; }
+  .page-header h1 { margin:0; font-size:1.1rem; color:#1565c0; }
+  .doc-wrap { padding:0 24px; max-width:960px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <div class="page-header"><h1>📖 学級編成アプリ　操作マニュアル</h1></div>
+  <div class="doc-wrap">
+<!-- マニュアル本文（単一ソース）。アプリのモーダルとスプレッドシートのダイアログの両方から
+     <?!= include('ManualBody') ?> で読み込まれる。ページ全体の枠（ヘッダー・閉じるボタン）は
+     呼び出し側が用意する。CSSは #manual-doc にスコープして外側と衝突しないようにする。 -->
+<div id="manual-doc">
+  <style>
+    #manual-doc { font-family: 'Noto Sans JP', sans-serif; color: #333; line-height: 1.6; }
+    #manual-doc .toc { background: #e3f2fd; border-radius: 8px; padding: 14px 20px; margin: 12px 0 0; font-size: 0.88rem; }
+    #manual-doc .toc h2 { margin: 0 0 8px 0; font-size: 0.95rem; color: #1565c0; }
+    #manual-doc .toc ol { margin: 0; padding-left: 20px; }
+    #manual-doc .toc li { margin-bottom: 3px; }
+    #manual-doc .toc a { color: #1565c0; text-decoration: none; }
+    #manual-doc .toc a:hover { text-decoration: underline; }
+    #manual-doc .manual-section { margin: 16px 0 0; background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.07); }
+    #manual-doc .manual-section h3 { margin: 0 0 12px 0; font-size: 1.02rem; color: #333; border-bottom: none; border-left: 4px solid #2196F3; padding-left: 10px; }
+    #manual-doc .manual-section p, #manual-doc .manual-section ul, #manual-doc .manual-section ol { font-size: 0.92rem; line-height: 1.75; margin: 6px 0; }
+    #manual-doc .manual-section ul, #manual-doc .manual-section ol { padding-left: 22px; }
+    #manual-doc .manual-section li { margin-bottom: 5px; }
+    #manual-doc table.manual-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.9rem; }
+    #manual-doc table.manual-table th, #manual-doc table.manual-table td { border: 1px solid #ddd; padding: 7px 10px; text-align: left; vertical-align: top; }
+    #manual-doc table.manual-table th { background: #f5f5f5; font-weight: bold; }
+    #manual-doc table.manual-table tr:nth-child(even) td { background: #fafafa; }
+    #manual-doc .step-box { background: #f0f7ff; border-left: 5px solid #2196F3; border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 10px 0; }
+    #manual-doc .step-box .step-no { display: inline-block; background: #2196F3; color: #fff; border-radius: 50%; width: 22px; height: 22px; text-align: center; line-height: 22px; font-weight: bold; margin-right: 6px; font-size: 0.85rem; }
+    #manual-doc .highlight-box { background: #fff9c4; border-left: 5px solid #f9a825; }
+    #manual-doc .highlight-box h3 { border-left: none; padding-left: 0; }
+    #manual-doc .warn-box { background: #ffebee; border-left: 5px solid #e53935; border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 10px 0; font-size: 0.9rem; }
+    #manual-doc .ok-box { background: #e8f5e9; border-left: 5px solid #43a047; border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 10px 0; font-size: 0.9rem; }
+    #manual-doc code.kbd { background: #eee; border: 1px solid #ccc; border-radius: 3px; padding: 1px 6px; font-size: 0.85rem; }
+    #manual-doc .cycle { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 12px 0; }
+    #manual-doc .cycle-step { flex: 1; min-width: 130px; background: #fff; border: 2px solid #2196F3; border-radius: 10px; padding: 10px 12px; }
+    #manual-doc .cycle-step .cs-title { font-weight: bold; color: #1565c0; font-size: 0.92rem; margin-bottom: 4px; }
+    #manual-doc .cycle-step .cs-desc { font-size: 0.82rem; color: #555; line-height: 1.5; }
+    #manual-doc .cycle-arrow { display: flex; align-items: center; color: #2196F3; font-size: 1.3rem; font-weight: bold; }
+    #manual-doc .cycle-back { text-align: center; color: #e65100; font-weight: bold; font-size: 0.9rem; background: #fff3e0; border-radius: 8px; padding: 8px; margin-top: 4px; }
+    #manual-doc .lead-box { background: #e3f2fd; border-radius: 10px; padding: 14px 16px; margin: 10px 0; font-size: 0.95rem; line-height: 1.8; }
+  </style>
+
+  <div class="toc">
+    <h2>目次（はじめての方は上から順にどうぞ）</h2>
+    <ol>
+      <li><a href="#intro">このアプリでできること</a></li>
+      <li><a href="#flow"><strong>使い方の流れ ― この順でやればOK（まずここ！）</strong></a></li>
+      <li><a href="#prepare">準備①　スプレッドシートを用意する</a></li>
+      <li><a href="#columns">準備②　名簿の列を作る</a></li>
+      <li><a href="#deploy">デプロイ　Webアプリとして公開する</a></li>
+      <li><a href="#start">起動とデータチェック</a></li>
+      <li><a href="#screen">画面の見方</a></li>
+      <li><a href="#card">生徒カードと表示設定（匿名モード）</a></li>
+      <li><a href="#operation"><strong>手で仕上げる（移動・入れ替え・ロック）＝編成の主役</strong></a></li>
+      <li><a href="#auto">自動編成でたたき台を作る</a></li>
+      <li><a href="#check">検証・レポートで確かめる</a></li>
+      <li><a href="#save">保存する（保存前の確認画面）</a></li>
+      <li><a href="#trouble">困ったとき（Q&amp;A）</a></li>
+    </ol>
+  </div>
+
+  <div class="manual-section" id="intro">
+    <h3>1. このアプリでできること</h3>
+    <div class="lead-box">
+      このアプリの主役は、<strong>先生ご自身</strong>です。<br>
+      アプリはあくまで「<strong>たたき台（下書き）</strong>」を出すだけ。
+      その案を見て、<strong>気になる子を手でドラッグして動かし、入れ替え、納得いくまで何度でも作り直す</strong> ―
+      この<strong>「提案 → 手直し → くり返し」</strong>こそが、このアプリのいちばんの値打ちです。<br>
+      <strong>「💾 保存」を押すまで元の名簿は一切書き換わりません。</strong>だから、安心して何度でも試せます。
+    </div>
+    <ul>
+      <li>自動編成ボタンで大枠（たたき台）をすぐ作れる。でも、それで終わりではありません</li>
+      <li>カードを手で動かして、先生の判断で自由に直せます（ここが本番）</li>
+      <li>人数・男女・学力・運動・リーダー・担任の負担・ピアノなどを見ながら調整できます</li>
+      <li>「一緒にできない2人（NG）」「一緒にしたい組（ペア）」を守りながら検討できます</li>
+      <li>職員会議で投影するときは、氏名を伏せる「匿名モード」も使えます</li>
+    </ul>
+  </div>
+
+  <div class="manual-section highlight-box" id="flow">
+    <h3>🔁 2. 使い方の流れ ― この順でやればOK（まずここ！）</h3>
+    <p>はじめての方は、ここだけ読めば動かせます。難しく考えず、次の輪を納得いくまでぐるぐる回すだけです。</p>
+    <div class="cycle">
+      <div class="cycle-step"><div class="cs-title">① たたき台を出す</div><div class="cs-desc">自動編成ボタンを押すと、バランスの良い案が一瞬で出ます</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-step"><div class="cs-title">② 中身を見る</div><div class="cs-desc">✅検証・📊レポートで、人数やNG・ピアノなどを確認</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-step"><div class="cs-title">③ 手で直す</div><div class="cs-desc">気になる子をドラッグで移動・入れ替え。動かしたくない子はロック</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-step"><div class="cs-title">④ また確かめる</div><div class="cs-desc">直したらまた②へ。バランスが崩れていないか見る</div></div>
+    </div>
+    <div class="cycle-back">↑ ②〜③〜④を、自分が「これでいい」と思えるまでくり返します（保存するまで元データは無傷）</div>
+
+    <p style="margin-top:14px; font-weight:bold;">具体的には、この順で進めればOKです（太字の④〜⑥が「本番」）：</p>
+    <ol>
+      <li>スプレッドシート（設定・名簿・NG・ペア）を準備する　<span style="font-size:0.85rem; color:#555;">（→ 下の「準備①②」「デプロイ」を参照。最初の1回だけ）</span></li>
+      <li>URLを開き、黄色い警告が出たら名簿を直す</li>
+      <li>「この子は絶対ここ」という子がいれば、先に<strong>ロック</strong>する</li>
+      <li><strong>❤️ 担任負担分散ボタンで「たたき台」を作る</strong></li>
+      <li><strong>✅ 検証・📊 レポートで中身を見て、気になる子をドラッグで手直しする</strong></li>
+      <li><strong>もう一度確かめて、納得いかなければ ⑤ に戻ってくり返す</strong>（ロックを足して再編成してもOK）</li>
+      <li>区切りがついたら <strong>📑 一時保存</strong> で案を残す（複数案を作って見比べられます）</li>
+      <li>これで決定！と思えたら <strong>💾 保存</strong>（確認画面で変更点を見てから）</li>
+    </ol>
+    <div class="cycle-back" style="margin-top:6px;">⑤→⑥のくり返しが、このアプリの心臓部です。自動編成は「出発点」、手直しが「本番」。あせらず、納得できるまで何度でも。</div>
+    <p style="margin-top:8px; font-size:0.88rem; color:#555;">※各ステップの詳しい操作は、この下の項目（準備・画面の見方・手で仕上げる…）にまとめています。</p>
+  </div>
+
+  <div class="manual-section" id="prepare">
+    <h3>3. 準備①　スプレッドシートを用意する</h3>
+    <p>Google スプレッドシートに、下の<strong>4つのシート</strong>をこの名前で作ります（順番も変えないでください）。</p>
+    <table class="manual-table">
+      <tr><th>シート名</th><th>役割</th><th>必須</th></tr>
+      <tr><td><strong>設定</strong></td><td>新しいクラス名と、元のクラス名を書く</td><td>必須</td></tr>
+      <tr><td><strong>名簿</strong></td><td>生徒一人ひとりの情報を書く（本体）</td><td>必須</td></tr>
+      <tr><td><strong>NG</strong></td><td>「一緒にできない2人」を書く</td><td>任意</td></tr>
+      <tr><td><strong>ペア</strong></td><td>「一緒にしたい組」を書く</td><td>任意</td></tr>
+    </table>
+    <p style="margin-top:12px;"><strong>「設定」シートの書き方</strong>（2行目から書きます。1行目は見出し）</p>
+    <table class="manual-table">
+      <tr><th>　</th><th>A列：新クラス名</th><th>B列：元クラス名</th></tr>
+      <tr><td>2行目</td><td>A</td><td>1</td></tr>
+      <tr><td>3行目</td><td>B</td><td>2</td></tr>
+      <tr><td>4行目</td><td>C</td><td>3</td></tr>
+    </table>
+    <ul>
+      <li>新クラスは <code class="kbd">A,B,C…</code>、元クラスは <code class="kbd">1,2,3…</code> のように書きます</li>
+      <li>クラス数に上限はありません。書いた数だけ画面にクラスが作られます</li>
+    </ul>
+  </div>
+
+  <div class="manual-section" id="columns">
+    <h3>4. 準備②　名簿の列を作る</h3>
+    <p>「名簿」シートの<strong>1行目に列の名前</strong>を書きます。実際の生徒データは<strong>4行目から</strong>入力します（1行目が見出し、2・3行目は空けておけます）。ExcelからコピーしてもOKです。</p>
+    <p><strong>必ず必要な列</strong></p>
+    <table class="manual-table">
+      <tr><th>列の名前</th><th>入力する内容</th></tr>
+      <tr><td>ID</td><td>出席番号など、重複しない数字</td></tr>
+      <tr><td>氏名</td><td>名前</td></tr>
+      <tr><td>性別</td><td>「男」または「女」</td></tr>
+      <tr><td>元組</td><td>今のクラス（1, 2, 3…）</td></tr>
+      <tr><td>学力 / 運動 / リーダー</td><td>1〜5の数字（大きいほど高い）</td></tr>
+    </table>
+    <p style="margin-top:12px;"><strong>あると便利な列（配慮項目）</strong>　— 空欄＝なし、1＝気になる、2＝最優先</p>
+    <table class="manual-table">
+      <tr><th>列の名前</th><th>意味</th></tr>
+      <tr><td>不登校 / 保護者 / 学力不振 / 行動 / 友達関係</td><td>担任の負担になりやすい配慮事項</td></tr>
+      <tr><td>健康</td><td>1＝アレルギー（🥜）、2＝既往症（🏥）</td></tr>
+      <tr><td>特支</td><td><strong>1＝知しょう学級</strong>（知的障害）／<strong>2＝自情しょう学級</strong>（自閉症・情緒障害）。数字は重さでなく学級の種類で、種類ごとに各クラスへ均等配置します。学力・リーダーの平均からは除いて集計</td></tr>
+      <tr><td>ピアノ</td><td>1＝弾ける／2＝伴奏できる。中学の合唱コンクール用に、各クラスへ最低1人入るよう自動編成（🎹）。左の「🎹ピアノを考慮する」をOFFにすると小学校の進級用として使えます</td></tr>
+    </table>
+    <div class="ok-box">
+      <strong>🔒 ロック列は自動でできます。</strong> 画面でロックした子は「💾 保存」したとき名簿に「ロック」列が自動で作られ、状態が記録されます。次に開いたときロックが復元されます。事前に作る必要はありません。
+    </div>
+    <p style="margin-top:12px;"><strong>NG・ペアシートの書き方</strong></p>
+    <table class="manual-table">
+      <tr><th>NGシート（一緒にできない2人）</th><th>ペアシート（一緒にしたい組）</th></tr>
+      <tr>
+        <td>A列・B列に2人のID、C列にメモ（任意）<br>例：<code class="kbd">101 | 102 | けんか</code></td>
+        <td>A列・B列・C列…に同じ組のID（3人以上もOK）<br>例：<code class="kbd">201 | 202 | 203</code></td>
+      </tr>
+    </table>
+    <p>どちらも1行目は見出し、2行目からデータを書きます。IDは名簿のIDと一致させてください。</p>
+  </div>
+
+  <div class="manual-section" id="deploy">
+    <h3>5. デプロイ　Webアプリとして公開する</h3>
+    <p>スクリプトを「Webアプリ」として公開すると、URLを開くだけで使えるようになります。初回だけの作業です。</p>
+    <div class="step-box"><span class="step-no">1</span>スプレッドシートのメニュー <strong>拡張機能 → Apps Script</strong> を開く</div>
+    <div class="step-box"><span class="step-no">2</span><strong>Code.gs</strong> と <strong>Index.html</strong> の2ファイルを用意し、それぞれに中身を貼り付ける<br>
+      <span style="font-size:0.85rem; color:#555;">※HTMLファイルの名前は大文字の「Index」にしてください（小文字だと動きません）</span></div>
+    <div class="step-box"><span class="step-no">3</span>右上の <strong>デプロイ → 新しいデプロイ</strong> をクリック</div>
+    <div class="step-box"><span class="step-no">4</span>種類で <strong>ウェブアプリ</strong> を選ぶ</div>
+    <div class="step-box"><span class="step-no">5</span>「次のユーザーとして実行」を <strong>ウェブアプリにアクセスしているユーザー</strong> にする</div>
+    <div class="step-box"><span class="step-no">6</span>「アクセスできるユーザー」を、できるだけ <strong>限定（学校ドメイン内・特定の人）</strong> にする</div>
+    <div class="step-box"><span class="step-no">7</span><strong>デプロイ</strong> を押し、表示された <strong>ウェブアプリのURL</strong> をブックマークしておく</div>
+    <div class="warn-box">
+      <strong>⚠️ 個人情報の取り扱いに注意。</strong> 「アクセスできるユーザー」を<strong>「全員（匿名含む）」にしないでください。</strong>URLを知る誰もが児童の氏名・成績・配慮事項を見られてしまいます。共有はクラス編成に関わる先生の範囲にとどめ、URLをメールやチャットで広く送らないようにしてください。
+    </div>
+  </div>
+
+  <div class="manual-section" id="start">
+    <h3>6. 起動とデータチェック</h3>
+    <p>ブックマークしたURLを開くとアプリが立ち上がります。起動時に名簿の不備を自動でチェックし、問題があれば<strong>画面上部に黄色い帯</strong>で知らせます。</p>
+    <p>チェックされる主な内容：</p>
+    <ul>
+      <li>IDの重複</li>
+      <li>性別が「男」「女」以外（空欄など）</li>
+      <li>元組が空欄／設定シートにないクラス名</li>
+      <li>NG・ペアシートに、名簿にないIDが書かれている</li>
+      <li>同じ2人がNGとペアの両方に登録されている（矛盾）</li>
+    </ul>
+    <p>黄色い帯が出たら、スプレッドシートを直してブラウザを再読み込みすると消えます。「閉じる」で一時的に隠すこともできます。</p>
+  </div>
+
+  <div class="manual-section" id="screen">
+    <h3>7. 画面の見方</h3>
+    <table class="manual-table">
+      <tr><th>場所</th><th>内容</th></tr>
+      <tr><td>中央</td><td>クラスごとに生徒カードが並びます。上部のグラフで人数・男女・学力平均・担任負担のバランスが分かります</td></tr>
+      <tr><td>左サイドバー</td><td>自動編成ボタン、🎹ピアノを考慮するON/OFF、名前検索・絞り込み、凡例、🎨表示設定（カードの情報量・匿名モード）</td></tr>
+      <tr><td>上部バー</td><td>📊レポート、↶↷元に戻す/やり直す、🖨️印刷、🔄リセット、✅検証、📑一時保存、💾保存</td></tr>
+      <tr><td>右サイドバー</td><td>📸履歴（保存した編成案の一覧。復元・差分表示・削除ができます）</td></tr>
+    </table>
+  </div>
+
+  <div class="manual-section" id="card">
+    <h3>8. 生徒カードと表示設定（匿名モード）</h3>
+    <p>カードの<strong>左端の3本の色帯</strong>は、その子の配慮事項トップ3を表します。<strong>太い色枠</strong>は特に手厚い配慮が必要なサインです。🎹はピアノ、💔はNG、🔗はペアの印です。</p>
+    <p>左サイドバー「🎨 表示設定」で見え方を変えられます。</p>
+    <table class="manual-table">
+      <tr><th>設定</th><th>内容</th></tr>
+      <tr><td>カードの情報量</td><td><strong>シンプル</strong>＝名前だけ／<strong>標準</strong>＝通常／<strong>詳細</strong>＝元組と配慮内訳も表示</td></tr>
+      <tr><td>🕶️ 匿名モード</td><td>氏名を「ID:〇〇」に置き換えます。<strong>職員会議でプロジェクター投影するとき</strong>、個人名を画面に出さずに済みます</td></tr>
+    </table>
+  </div>
+
+  <div class="manual-section highlight-box" id="operation">
+    <h3>✋ 9. 手で仕上げる（移動・入れ替え・ロック）＝ 編成の主役</h3>
+    <p><strong>ここがこのアプリの本番です。</strong>たたき台を見て「この子はこっちのクラスがいい」と思ったら、先生の判断でどんどん手で直してください。何度やり直しても、保存するまで元データは無傷です。</p>
+    <table class="manual-table">
+      <tr><th>やりたいこと</th><th>パソコン</th><th>タブレット・スマホ</th></tr>
+      <tr><td>生徒を動かす</td><td>カードをドラッグして別クラスへ置く</td><td>カードを<strong>少し押してから</strong>指で動かして放す</td></tr>
+      <tr><td>2人を入れ替える</td><td>カードを別の生徒カードの上に重ねて放す</td><td>同じく、相手のカードの上で放す</td></tr>
+      <tr><td>ロックする（動かさない）</td><td><strong>右クリック</strong></td><td><strong>1秒ほど長押し</strong></td></tr>
+    </table>
+    <ul>
+      <li><strong>ロック</strong>は「この子は絶対ここ」と決めた子を固定する機能。名前が<span style="color:#f57c00; font-weight:bold;">オレンジ色</span>になり、次に自動編成しても動きません。<strong>固定したい子だけロック→自動編成、を繰り返すと、思い通りに近づきます</strong></li>
+      <li>動かすとグラフや数字がその場で変わるので、バランスを見ながら調整できます</li>
+      <li>失敗しても <code class="kbd">↶</code> 元に戻す（<code class="kbd">Ctrl+Z</code>）で戻せます。最大50手分</li>
+    </ul>
+  </div>
+
+  <div class="manual-section" id="auto">
+    <h3>🤖 10. 自動編成でたたき台を作る</h3>
+    <p>自動編成は<strong>「出発点（たたき台）」を一瞬で作る機能</strong>です。これで完成ではなく、<strong>ここから手で仕上げる</strong>のが使い方です。左サイドバーの3つのボタンから選びます。各ボタンは内部で100回試して、最もバランスの良い案を採用します（試行中は進捗バーが出ます）。</p>
+    <table class="manual-table">
+      <tr><th>ボタン</th><th>何を一番に揃えるか</th></tr>
+      <tr><td>❤️ 担任負担分散（おすすめ）</td><td>不登校・保護者対応などの「大変さ」を均等に。人数・男女・元クラスのバランスも重視</td></tr>
+      <tr><td>📚 学力バランス</td><td>各クラスの学力平均をそろえる</td></tr>
+      <tr><td>👑 リーダーのバランス</td><td>各クラスのリーダーを均等に配る</td></tr>
+    </table>
+    <p style="font-size:0.88rem; color:#555;">※特支（知しょう・自情）とピアノは、どのボタンでも種類ごと・各クラスへ均等に分かれます。ピアノを使わない小学校の進級では「🎹ピアノを考慮する」をOFFにしてください。</p>
+    <div class="ok-box">
+      編成のあと、<strong>NGやペアが守れなかった場合は自動でチェック画面が開き</strong>、該当の子が赤く表示されます。<strong>手で直すか、何人かをロックして編成し直してください。</strong>
+    </div>
+  </div>
+
+  <div class="manual-section" id="check">
+    <h3>11. 検証・レポートで確かめる</h3>
+    <ul>
+      <li><strong>✅ 検証</strong>：未配置・NG衝突・ペアが離れていないか・人数差・男女差・ピアノ0人のクラスをまとめて確認できます</li>
+      <li><strong>📊 レポート</strong>：クラスごとの人数・男女比・学力平均・運動平均・リーダー数・配慮合計・特支数・🎹数を1つの表で比較。<span style="background:#ffcdd2; padding:0 4px;">赤</span>＝最も高い組、<span style="background:#bbdefb; padding:0 4px;">青</span>＝最も低い組として、差が大きい列に色がつきます</li>
+    </ul>
+  </div>
+
+  <div class="manual-section" id="save">
+    <h3>12. 保存する（保存前の確認画面）</h3>
+    <table class="manual-table">
+      <tr><th>ボタン</th><th>何をするか</th></tr>
+      <tr><td>📑 一時保存</td><td>今の編成案を「履歴_〇〇」シートとして残します。あとで右サイドバーから復元できます。名簿はまだ書き換わりません</td></tr>
+      <tr><td>💾 保存</td><td>編成を確定し、名簿シートの「新組」「ロック」を更新します</td></tr>
+    </table>
+    <div class="ok-box">
+      <strong>「💾 保存」を押すと、いきなり書き換えずに確認画面が出ます。</strong> 「どの子が・どの組から・どの組に変わるか」が一覧で表示され、納得してから「この内容で保存する」を押します。<br>
+      もし<strong>見覚えのない変更</strong>が混じっていたら、他の先生がそのシートを編集した可能性があります。その場合は一度キャンセルし、ブラウザを再読み込みしてから作業し直してください。
+    </div>
+  </div>
+
+  <div class="manual-section" id="trouble">
+    <h3>13. 困ったとき（Q&amp;A）</h3>
+    <table class="manual-table">
+      <tr><th>こんなとき</th><th>対処</th></tr>
+      <tr><td>開いても真っ白／エラーが出る</td><td>「設定」「名簿」シートがあるか、HTMLファイル名が「Index」か確認</td></tr>
+      <tr><td>生徒が画面に出てこない</td><td>名簿のIDが空でないか、黄色い警告帯の内容を確認</td></tr>
+      <tr><td>カードの色がつかない</td><td>配慮列の値が 1 か 2 になっているか確認</td></tr>
+      <tr><td>自動編成でNGが守られない</td><td>条件が厳しすぎる場合があります。何人かロックして再実行するか、手で調整</td></tr>
+      <tr><td>各クラスにピアノを入れたい／入れたくない</td><td>左サイドバーの「🎹ピアノを考慮する」をON（中学進学）／OFF（小学校進級）で切替</td></tr>
+      <tr><td>前の履歴が見えなくなった</td><td>シートの「履歴_〇〇」は残っています。右サイドバーから復元できます</td></tr>
+      <tr><td>投影時に名前を隠したい</td><td>左サイドバーの🕶️匿名モードをON</td></tr>
+    </table>
+  </div>
+</div>
+
+  </div>
+</body>
+</html>
